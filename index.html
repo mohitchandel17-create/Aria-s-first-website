@@ -1,0 +1,506 @@
+# GitHub Pages Simple Version (Free)
+
+This version gives you:
+- a **free live website link**
+- full ownership through your GitHub account
+- easy updates by editing files in GitHub
+- no paid hosting needed
+
+Your website link will look like:
+
+```text
+https://yourusername.github.io/aria-site/
+```
+
+---
+
+## Folder structure
+
+```text
+aria-site/
+├── index.html
+└── assets/
+    ├── aria-photo.jpg
+    ├── art1.jpg
+    ├── art2.jpg
+    ├── art3.jpg
+    └── art4.jpg
+```
+
+---
+
+## index.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria | ACAL Studio</title>
+  <style>
+    :root {
+      --yellow: #f6d64a;
+      --sky: #58b9f2;
+      --pink: #ff8fbd;
+      --purple: #8d6bff;
+      --dark: #121212;
+      --white: #ffffff;
+      --card: rgba(255,255,255,0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      background: linear-gradient(180deg, var(--yellow) 0 18%, var(--sky) 18% 100%);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 24px 0 12px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: transparent;
+      background: linear-gradient(90deg, #008cff, #8a6cff, #ff6cab, #ffd84d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 4px 4px 0 #000;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 800;
+      background: rgba(255,255,255,0.55);
+      border: 3px solid var(--dark);
+      border-radius: 999px;
+      padding: 10px 15px;
+      box-shadow: 3px 3px 0 #000;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover {
+      transform: translateY(-2px);
+      background: #fff7d8;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      padding: 32px 0 36px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 4px solid var(--dark);
+      border-radius: 28px;
+      box-shadow: 8px 8px 0 #000;
+    }
+
+    .hero-text {
+      padding: 28px;
+    }
+
+    .hero-text h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      margin: 0 0 12px;
+    }
+
+    .hero-text p {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--dark);
+      background: var(--white);
+      border: 3px solid var(--dark);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .btn.primary { background: #ffe05a; }
+    .btn.secondary { background: #ffbdd8; }
+
+    .hero-image {
+      padding: 18px;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.3));
+    }
+
+    .hero-image img,
+    .hero-placeholder {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 4px solid var(--dark);
+      box-shadow: 4px 4px 0 #000;
+      background: #fff;
+    }
+
+    .hero-placeholder {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      font-weight: 800;
+      border-style: dashed;
+    }
+
+    main {
+      padding-bottom: 60px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .section {
+      padding: 24px;
+    }
+
+    .section h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.7rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .gallery img,
+    .art-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 3px solid var(--dark);
+      box-shadow: 4px 4px 0 #000;
+      background: #fff;
+    }
+
+    .art-placeholder {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      font-weight: 700;
+      border-style: dashed;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 12px;
+    }
+
+    .links a {
+      color: #0037ff;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 0 40px;
+      font-weight: 700;
+    }
+
+    .note {
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar,
+      nav {
+        justify-content: center;
+      }
+
+      .logo {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <h1 class="logo">Aria</h1>
+        <nav>
+          <a href="#about">About Me</a>
+          <a href="#art">My Art</a>
+          <a href="#draw">How to Draw</a>
+          <a href="#coloring">Coloring Pages</a>
+          <a href="#videos">Videos</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <section class="hero">
+        <div class="card hero-text">
+          <h2>Welcome to Aria's Creative World!</h2>
+          <p>Hi! My name is Aria and I am the creator of ACAL Studio.</p>
+          <p>I love art, creativity, drawing, coloring, and sharing fun ideas with others.</p>
+          <p>Explore my art, enjoy coloring pages, learn how to draw, watch some of my videos, and get in touch.</p>
+          <div class="hero-buttons">
+            <a class="btn primary" href="#art">See My Art</a>
+            <a class="btn secondary" href="#videos">Watch Videos</a>
+          </div>
+        </div>
+
+        <div class="card hero-image">
+          <img src="assets/aria-photo.jpg" alt="Aria" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="hero-placeholder" style="display:none;">Add Aria photo as<br><strong>assets/aria-photo.jpg</strong></div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="grid">
+        <section id="about" class="card section">
+          <h3>About Me!</h3>
+          <p>
+            My name is Aria and I am the creator of ACAL Studio. I love art and sharing creative ideas.
+            This website is a fun place where you can see my artwork, learn drawing, and enjoy creative activities.
+          </p>
+        </section>
+
+        <section id="art" class="card section">
+          <h3>My Art!</h3>
+          <p>Here are some of my creative artworks and projects.</p>
+          <div class="gallery">
+            <img src="assets/art1.jpg" alt="Artwork 1" onerror="this.replaceWith(createPlaceholder('Artwork 1'))">
+            <img src="assets/art2.jpg" alt="Artwork 2" onerror="this.replaceWith(createPlaceholder('Artwork 2'))">
+            <img src="assets/art3.jpg" alt="Artwork 3" onerror="this.replaceWith(createPlaceholder('Artwork 3'))">
+            <img src="assets/art4.jpg" alt="Artwork 4" onerror="this.replaceWith(createPlaceholder('Artwork 4'))">
+          </div>
+        </section>
+
+        <section id="draw" class="card section">
+          <h3>How to Draw!</h3>
+          <p>Learn simple drawing ideas step by step.</p>
+          <ul>
+            <li>How to draw a cat</li>
+            <li>How to draw flowers</li>
+            <li>How to draw cartoon characters</li>
+            <li>How to draw cute food art</li>
+          </ul>
+        </section>
+
+        <section id="coloring" class="card section">
+          <h3>Coloring Pages!</h3>
+          <p>Free printable coloring page ideas for kids can be added here.</p>
+          <ul>
+            <li>Animals coloring page</li>
+            <li>Flower coloring page</li>
+            <li>Cartoon coloring page</li>
+            <li>Festival coloring page</li>
+          </ul>
+        </section>
+
+        <section id="videos" class="card section links">
+          <h3>Some of My Videos!</h3>
+          <p><a href="#">Add YouTube Video Link 1</a></p>
+          <p><a href="#">Add YouTube Video Link 2</a></p>
+          <p><a href="#">Add YouTube Video Link 3</a></p>
+          <p><a href="#">Add YouTube Video Link 4</a></p>
+        </section>
+
+        <section id="contact" class="card section links">
+          <h3>Contact!</h3>
+          <p>Email: <a href="mailto:acalstudio18@gmail.com">acalstudio18@gmail.com</a></p>
+          <p>YouTube: <a href="#">Add your channel link</a></p>
+          <p>Instagram: <a href="#">Add your Instagram link</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Aria | ACAL Studio</p>
+      <p class="note">Made with creativity, color, and fun.</p>
+    </div>
+  </footer>
+
+  <script>
+    function createPlaceholder(text) {
+      const div = document.createElement('div');
+      div.className = 'art-placeholder';
+      div.textContent = text + ' - add image in assets folder';
+      return div;
+    }
+  </script>
+</body>
+</html>
+```
+
+---
+
+## How to launch it on GitHub Pages
+
+### Step 1
+Create a free GitHub account.
+
+### Step 2
+Create a new repository named:
+
+```text
+aria-site
+```
+
+### Step 3
+Inside the repository, add:
+- `index.html`
+- an `assets` folder
+- your images inside `assets`
+
+### Step 4
+Go to:
+
+```text
+Settings → Pages
+```
+
+Set:
+- **Source** = Deploy from a branch
+- **Branch** = `main`
+- **Folder** = `/root`
+
+### Step 5
+Wait a minute or two.
+Your free website link will be:
+
+```text
+https://yourusername.github.io/aria-site/
+```
+
+---
+
+## How to update your website later
+
+Whenever you want to make changes:
+1. open your GitHub repository
+2. click the file you want to edit
+3. click the pencil icon
+4. update text or replace images
+5. commit changes
+
+GitHub Pages will automatically update the live website.
+
+---
+
+## Easy things you can change yourself
+
+### Change text
+Edit the text directly in `index.html`
+
+### Change photo
+Replace:
+
+```text
+assets/aria-photo.jpg
+```
+
+### Change artwork
+Replace:
+
+```text
+assets/art1.jpg
+assets/art2.jpg
+assets/art3.jpg
+assets/art4.jpg
+```
+
+### Change video links
+In `index.html`, replace each `#` with your real YouTube link.
+
+Example:
+
+```html
+<a href="https://youtube.com/yourvideo">Watch my video</a>
+```
+
+---
+
+## Best next move
+
+Create the GitHub repository first, then paste this code into `index.html`.
+
+After that, send me:
+- your GitHub username
+- Aria photo
+- art images
+- YouTube links
+- Instagram link
+
+and I will help you personalize the final version fast.
